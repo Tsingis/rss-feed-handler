@@ -87,6 +87,9 @@ jobs:
       - name: Terraform init
         run: terraform init -backend-config="bucket=${{ secrets.TF_STATE_BUCKET }}"
         working-directory: ./terraform
+      - name: Terraform validate
+        run: terraform validate
+        working-directory: ./terraform
       - name: Terraform plan
         run: terraform plan -out=tfplan
         working-directory: ./terraform
