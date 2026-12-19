@@ -5,6 +5,8 @@ name = "pypi"
 
 [pipenv]
 venv_in_project = true
+use_pylock = true
+lock_format = "both"
 
 [requires]
 python_version = "3.15"
