@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "f4082d03f3507748b773caf357c260e8e8a81373bccda79bc70d0610ff5e7c04"
+            "sha256": "67ac9d3c93c5411fff4fc72e88c36f9ea0694be9cea7902c84383d2c509094e5"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -71,20 +71,20 @@
         },
         "boto3": {
             "hashes": [
-                "sha256:20f5ccf84e3d75503cd15ecd8a2a4406aed0b2afcacf6fa254c02ca91f8358c1",
-                "sha256:c21b47cb2a260b9cdd2d873c34c1ce068b2b007a5295017d7f60b579ebeda844"
+                "sha256:03ee394fcb7d3afe7b3c77b4f107275f0794ec87ed0c238c1551b3dfcca330de",
+                "sha256:0c9260b2338b9999ee5efcd6a5932198021f59e1981f6ea8b3c3fc62d6a5d5ce"
             ],
             "index": "pypi",
             "markers": "python_version >= '3.10'",
-            "version": "==1.45.0"
+            "version": "==1.45.10"
         },
         "botocore": {
             "hashes": [
-                "sha256:5f17347946d1d13293c2ffba1b8c3ea614adf7a1e55f15190db1325527f05464",
-                "sha256:af24fc2f48b7219ebf327d277c0f1be9bced28151f8a3635e98a5c3c8f4f48b6"
+                "sha256:1e685641174232f8602a3fef9154b9de1fed3c1068c0cae403449f836f46a2ea",
+                "sha256:43607ae241b05d5e1b71898ab635a921b42a09bdd91f0406389d4395ed552475"
             ],
             "markers": "python_version >= '3.10'",
-            "version": "==1.45.8"
+            "version": "==1.45.11"
         },
         "click": {
             "hashes": [
