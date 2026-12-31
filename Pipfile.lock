@@ -80,11 +80,11 @@
         },
         "botocore": {
             "hashes": [
-                "sha256:5f17347946d1d13293c2ffba1b8c3ea614adf7a1e55f15190db1325527f05464",
-                "sha256:af24fc2f48b7219ebf327d277c0f1be9bced28151f8a3635e98a5c3c8f4f48b6"
+                "sha256:1e685641174232f8602a3fef9154b9de1fed3c1068c0cae403449f836f46a2ea",
+                "sha256:43607ae241b05d5e1b71898ab635a921b42a09bdd91f0406389d4395ed552475"
             ],
             "markers": "python_version >= '3.10'",
-            "version": "==1.45.8"
+            "version": "==1.45.11"
         },
         "click": {
             "hashes": [
