@@ -75,13 +75,13 @@ sdist = {name = "boto3-1.45.0.tar.gz", upload-time = 2026-12-14T20:33:54.731341Z
 
 [[packages]]
 name = "botocore"
-version = "1.45.8"
+version = "1.45.11"
 marker = "('dev' in dependency_groups) and (python_version >= '3.10')"
 index = "https://pypi.org/simple/"
 wheels = [
-    {name = "botocore-1.45.8-py3-none-any.whl", upload-time = 2026-12-23T20:24:28.874738Z, url = "https://files.pythonhosted.org/packages/c1/dd/3afb304bf07b478ba4a4219b28214516d63ff5890e8148945a262a397391/botocore-1.45.8-py3-none-any.whl", size = 17748074, hashes = {sha256 = "5f17347946d1d13293c2ffba1b8c3ea614adf7a1e55f15190db1325527f05464"}},
+    {name = "botocore-1.45.11-py3-none-any.whl", upload-time = 2026-12-30T20:37:36.757008Z, url = "https://files.pythonhosted.org/packages/83/8b/67ad866223fb88a1f6d30a6f5316a42eeb257366ac2d015c23c2a0cfaa78/botocore-1.45.11-py3-none-any.whl", size = 17721564, hashes = {sha256 = "43607ae241b05d5e1b71898ab635a921b42a09bdd91f0406389d4395ed552475"}},
 ]
-sdist = {name = "botocore-1.45.8.tar.gz", upload-time = 2026-12-23T20:24:31.463645Z, url = "https://files.pythonhosted.org/packages/01/7a/5d948bf99a02c7a0a0642b8d57c797dbf356c14e5621cba81e66f1b141df/botocore-1.45.8.tar.gz", size = 18059106, hashes = {sha256 = "af24fc2f48b7219ebf327d277c0f1be9bced28151f8a3635e98a5c3c8f4f48b6"}}
+sdist = {name = "botocore-1.45.11.tar.gz", upload-time = 2026-12-30T20:37:39.371566Z, url = "https://files.pythonhosted.org/packages/57/da/817ef9a41c0df2023f64e38537eda55a8f4f620e5ddd8587e55ff0f4681b/botocore-1.45.11.tar.gz", size = 18038083, hashes = {sha256 = "1e685641174232f8602a3fef9154b9de1fed3c1068c0cae403449f836f46a2ea"}}
 
 
 [[packages]]
@@ -290,7 +290,7 @@ sdist = {name = "urllib3-2.8.1.tar.gz", upload-time = 2026-12-15T06:58:42.355697
 
 [tool.pipenv]
 generated_from = "Pipfile.lock"
-generation_date = "2026-12-28T12:50:41.219681+00:00"
+generation_date = "2027-01-01T18:30:28.832592+00:00"
 pipfile_hash = "f4082d03f3507748b773caf357c260e8e8a81373bccda79bc70d0610ff5e7c04"
 
 [tool.pipenv.categories]
