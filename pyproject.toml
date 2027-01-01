@@ -11,7 +11,7 @@ dependencies = [
 dev = [
     "black==26.12.0",
     "boto3==1.45.0",
-    "flake8==7.5.0"
+    "pylint==4.2.1"
 ]
 
 [tool.pipenv]
@@ -23,6 +23,20 @@ lock_format = "both"
 line-length = 100
 target-version = ["py315"]
 include = '\.py$'
+
+[tool.pylint.main]
+py-version = "3.15"
+ignore-paths = ['^.*[\\/]\.venv[\\/].*$']
+ignore = [
+    ".venv"
+]
+disable = [
+    "missing-module-docstring",
+    "missing-function-docstring",
+]
+
+[tool.pylint.format]
+max-line-length = 100
 
 [[tool.pipenv.source]]
 url = "https://pypi.org/simple"

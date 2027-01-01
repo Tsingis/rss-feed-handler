@@ -1,10 +1,10 @@
-import os
-import boto3
-import feedparser
 import json
 import logging
-from typing import List
+import os
 from urllib.parse import urlparse
+
+import boto3
+import feedparser
 
 LOCAL = os.getenv("AWS_LAMBDA_FUNCTION_NAME") is None
 RSS_FEEDS_URLS = os.getenv("RSS_FEEDS_URLS")
@@ -12,16 +12,16 @@ BUCKET = os.getenv("RSS_FEEDS_BUCKET")
 TOPIC_ARN = os.getenv("RSS_FEEDS_TOPIC_ARN")
 ACCOUNT_ID = os.getenv("AWS_ACCOUNT_ID")
 NOTIFICATION_SUBJECT = "New RSS Feed Entries"
+LOG_FORMAT = "%(asctime)s %(levelname)s: %(message)s"
 
 s3 = boto3.client("s3")
 sns = boto3.client("sns")
 
 logger = logging.getLogger(__name__)
-logFormat = "%(asctime)s %(levelname)s: %(message)s"
-logging.basicConfig(level=logging.INFO, format=logFormat, force=True)
+logging.basicConfig(level=logging.INFO, format=LOG_FORMAT, force=True)
 
 
-def handler(event: dict, context: dict):
+def handler(_event: dict, _context: dict):
     process_feeds()
 
 
@@ -33,14 +33,14 @@ def process_feeds():
 
 def process_feed(feed_url: str):
     try:
-        logger.info(f"Processing feed {feed_url}")
+        logger.info("Processing feed %s", feed_url)
         feed_file_key = create_feed_file_key(feed_url)
         feed = feedparser.parse(feed_url)
-        current_entries: List[dict] = feed.entries
+        current_entries: list[dict] = feed.entries
         old_entries = get_old_entries(feed_file_key)
         update_old_entries(current_entries, feed_file_key)
         if not old_entries:
-            logger.info(f"Feed {feed_url} entries initialized")
+            logger.info("Feed %s entries initialized", feed_url)
             return
         old_entry_ids = [entry["id"] for entry in old_entries]
         new_entries = [
@@ -53,21 +53,18 @@ def process_feed(feed_url: str):
             else:
                 send_notification(message)
         else:
-            logger.info(f"No new entries in feed {feed_url}")
-    except Exception:
-        logger.exception(f"Error processing feed {feed_url}")
+            logger.info("No new entries in feed %s", feed_url)
+    except Exception:  # pylint: disable=broad-exception-caught
+        logger.exception("Error processing feed %s", feed_url)
 
 
 def send_notification(message: str):
-    try:
-        logger.info("Publishing notification")
-        sns.publish(
-            TopicArn=TOPIC_ARN,
-            Subject=NOTIFICATION_SUBJECT,
-            Message=message,
-        )
-    except Exception:
-        logger.exception("Error publishing notification")
+    logger.info("Publishing notification")
+    sns.publish(
+        TopicArn=TOPIC_ARN,
+        Subject=NOTIFICATION_SUBJECT,
+        Message=message,
+    )
 
 
 def create_text(entry: dict) -> str:
@@ -81,26 +78,21 @@ def create_feed_file_key(url: str) -> str:
     return f"""{domain.replace(".", "")}.json"""
 
 
-def get_old_entries(key: str) -> List[dict]:
+def get_old_entries(key: str) -> list[dict]:
     try:
-        logger.info(f"Getting object {key}")
+        logger.info("Getting object %s", key)
         response = s3.get_object(Bucket=BUCKET, Key=key, ExpectedBucketOwner=ACCOUNT_ID)
         data = json.loads(response["Body"].read().decode("utf-8"))
         return data.get("entries", [])
     except s3.exceptions.NoSuchKey:
-        logger.warning(f"Object {key} not found")
+        logger.warning("Object %s not found", key)
         return []
-    except Exception:
-        logger.exception(f"Error getting object {key}")
 
 
-def update_old_entries(entries: List[dict], key: str):
-    try:
-        logger.info(f"Updating object {key}")
-        data = json.dumps({"entries": entries})
-        s3.put_object(Bucket=BUCKET, Key=key, Body=data, ExpectedBucketOwner=ACCOUNT_ID)
-    except Exception:
-        logger.exception(f"Error updating object {key}")
+def update_old_entries(entries: list[dict], key: str):
+    logger.info("Updating object %s", key)
+    data = json.dumps({"entries": entries})
+    s3.put_object(Bucket=BUCKET, Key=key, Body=data, ExpectedBucketOwner=ACCOUNT_ID)
 
 
 if __name__ == "__main__":

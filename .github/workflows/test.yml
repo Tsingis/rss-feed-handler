@@ -31,4 +31,4 @@ jobs:
       - name: Check formatting
         run: pipenv run black --check .
       - name: Check linting
-        run: pipenv run flake8 .
+        run: pipenv run pylint .
