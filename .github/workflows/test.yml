@@ -32,3 +32,5 @@ jobs:
         run: pipenv run black --check .
       - name: Check linting
         run: pipenv run pylint .
+      - name: Run unit tests
+        run: pipenv run python -m unittest discover
