@@ -14,6 +14,11 @@ dev = [
     "pylint==4.2.1"
 ]
 
+[[tool.pipenv.source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
 [tool.pipenv]
 venv_in_project = true
 use_pylock = true
@@ -26,7 +31,6 @@ include = '\.py$'
 
 [tool.pylint.main]
 py-version = "3.15"
-ignore-paths = ['^.*[\\/]\.venv[\\/].*$']
 ignore = [
     ".venv"
 ]
@@ -37,11 +41,6 @@ disable = [
 
 [tool.pylint.format]
 max-line-length = 100
-
-[[tool.pipenv.source]]
-url = "https://pypi.org/simple"
-verify_ssl = true
-name = "pypi"
 
 [tool.pipenv.requires]
 python_version = "3.15"
